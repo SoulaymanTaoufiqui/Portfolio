@@ -5,6 +5,7 @@ import type { Realisation } from "@/lib/content";
 import { profile } from "@/lib/content";
 import RealisationDrawer from "./ProjectDrawer";
 import CommandPalette from "./CommandPalette";
+import Signature from "./Signature";
 
 type Ctx = {
   openRealisation: (slug: string) => void;
@@ -109,8 +110,7 @@ export default function Shell({ items, children }: { items: Realisation[]; child
       <div className="grid-bg" aria-hidden />
       <header className="nav">
         <a href="#top" className="nav-mark" aria-label="Retour en haut">
-          <span>S</span>
-          <span>T</span>
+          <Signature className="nav-sig" />
         </a>
         <nav aria-label="Sections">
           <ul>

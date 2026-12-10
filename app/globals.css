@@ -155,9 +155,16 @@ kbd {
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   border-bottom: 1px solid var(--line);
 }
-.nav-mark { display: flex; text-decoration: none; font: 800 15px var(--display); }
-.nav-mark span { display: grid; place-items: center; width: 30px; height: 30px; background: var(--ink); color: var(--paper); }
-.nav-mark span + span { background: var(--accent); color: var(--ink); }
+.nav-mark { display: flex; align-items: center; height: 100%; color: var(--ink); text-decoration: none; }
+.nav-sig {
+  height: 54px;
+  width: auto;
+  overflow: visible;
+  transition: transform 0.4s var(--ease);
+  animation: sign 1.4s 0.2s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+}
+.nav-mark:hover .nav-sig { transform: rotate(-5deg) scale(1.06); }
+@keyframes sign { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .nav nav { margin-left: auto; }
 .nav ul { display: flex; gap: 2px; }
 .nav ul a {
