@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { Project } from "@/lib/content";
+import type { Realisation } from "@/lib/content";
 import { useShell } from "./Shell";
 
-export default function Stack({ stack, projects }: { stack: { domain: string; tools: string[] }[]; projects: Project[] }) {
-  const { openProject } = useShell();
+export default function Stack({ stack, items }: { stack: { domain: string; tools: string[] }[]; items: Realisation[] }) {
+  const { openRealisation } = useShell();
   const [focus, setFocus] = useState<string | null>(null);
-  const usedIn = (tool: string) => projects.filter((p) => p.stack.includes(tool));
+  const usedIn = (tool: string) => items.filter((p) => p.stack.includes(tool));
   const focusProjects = focus ? usedIn(focus) : [];
 
   return (
@@ -20,11 +20,11 @@ export default function Stack({ stack, projects }: { stack: { domain: string; to
               ? <>Utilisé dans {focusProjects.map((p, i) => (
                   <span key={p.slug}>
                     {i > 0 && (i === focusProjects.length - 1 ? " et " : ", ")}
-                    <button className="link" onClick={() => openProject(p.slug)}>{p.title.toLowerCase()}</button>
+                    <button className="link" onClick={() => openRealisation(p.slug)}>{p.title.toLowerCase()}</button>
                   </span>
                 ))}.</>
               : <>Pratiqué en formation et sur mes projets perso.</>
-            : "Survolez un outil pour voir où je l'ai utilisé."}
+            : "Survolez un outil pour voir dans quelle réalisation je l'ai utilisé."}
         </p>
       </div>
       <div className="stack-grid">
@@ -40,7 +40,7 @@ export default function Stack({ stack, projects }: { stack: { domain: string; to
                       className={`tool${focus === t ? " is-on" : ""}`}
                       onMouseEnter={() => setFocus(t)}
                       onFocus={() => setFocus(t)}
-                      onClick={() => (n ? openProject(usedIn(t)[0].slug) : setFocus(t))}
+                      onClick={() => (n ? openRealisation(usedIn(t)[0].slug) : setFocus(t))}
                     >
                       {t}
                       {n > 0 && <sup>{n}</sup>}

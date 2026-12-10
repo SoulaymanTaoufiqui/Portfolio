@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/lib/content";
-import { useShell } from "./Shell";
+import { profile, cv } from "@/lib/content";
 
 const REST = { wdth: 72, wght: 560 };
 const PEAK = { wdth: 125, wght: 860 };
@@ -39,7 +38,6 @@ function ParisClock() {
 
 export default function Hero() {
   const letters = useRef<(HTMLSpanElement | null)[]>([]);
-  const { copyEmail } = useShell();
   const register = (i: number, el: HTMLSpanElement | null) => {
     letters.current[i] = el;
   };
@@ -107,12 +105,12 @@ export default function Hero() {
         <div className="hero-intro">
           <p>{profile.intro}</p>
           <div className="hero-actions">
-            <a className="btn btn-lime" href="#projets">
-              Voir les projets
+            <a className="btn btn-accent" href="#e5">
+              Voir mes réalisations
             </a>
-            <button className="btn btn-ghost" onClick={copyEmail}>
-              Copier mon email
-            </button>
+            <a className="btn btn-ghost" href={cv.file} download>
+              Télécharger mon CV
+            </a>
           </div>
         </div>
       </div>

@@ -8,7 +8,7 @@ export default function Contact() {
   return (
     <section className="contact wrap" id="contact" aria-labelledby="contact-t">
       <h2 id="contact-t" className="contact-title">
-        Un stage, une alternance, une question technique&nbsp;?
+        Une alternance, un projet, une question technique&nbsp;?
       </h2>
       <button className="contact-mail" onClick={copyEmail} aria-label={`Copier l'adresse ${profile.email}`}>
         <span>{profile.email}</span>

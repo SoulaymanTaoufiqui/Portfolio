@@ -40,7 +40,8 @@ export const SOURCES: Source[] = [
 ];
 
 const PER_SOURCE = 4;
-const MAX_AGE_DAYS = 45;
+const MAX_AGE_DAYS = 21;
+const PER_TOPIC = 2;
 
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -97,7 +98,7 @@ async function readSource(src: Source): Promise<Article[]> {
     const res = await fetch(src.url, {
       headers: { "User-Agent": "Mozilla/5.0 (portfolio veille; +https://github.com/SoulaymanTaoufiqui)" },
       signal: AbortSignal.timeout(8000),
-      next: { revalidate: 21600 },
+      next: { revalidate: 604800 },
     });
     if (!res.ok) return [];
     const xml = parser.parse(await res.text());
@@ -130,10 +131,17 @@ async function readSource(src: Source): Promise<Article[]> {
 }
 
 export async function getVeille(): Promise<{ articles: Article[]; updatedAt: string }> {
-  const all = (await Promise.all(SOURCES.map(readSource))).flat();
-  const seen = new Set<string>();
-  const articles = all
-    .filter((a) => (seen.has(a.id) ? false : (seen.add(a.id), true)))
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const all = (await Promise.all(SOURCES.map(readSource))).flat().sort((a, b) => b.date.localeCompare(a.date));
+  // Sélection de la semaine : les 2 articles les plus récents par domaine, de deux sources différentes
+  const topics: Topic[] = ["Sécurité", "Réseaux", "Systèmes", "IA & LLM"];
+  const articles = topics.flatMap((t) => {
+    const picked: Article[] = [];
+    for (const a of all) {
+      if (a.topic !== t || picked.some((p) => p.source === a.source || p.id === a.id)) continue;
+      picked.push(a);
+      if (picked.length === PER_TOPIC) break;
+    }
+    return picked;
+  });
   return { articles, updatedAt: new Date().toISOString() };
 }

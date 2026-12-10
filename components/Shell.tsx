@@ -1,13 +1,13 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import type { Project } from "@/lib/content";
+import type { Realisation } from "@/lib/content";
 import { profile } from "@/lib/content";
-import ProjectDrawer from "./ProjectDrawer";
+import RealisationDrawer from "./ProjectDrawer";
 import CommandPalette from "./CommandPalette";
 
 type Ctx = {
-  openProject: (slug: string) => void;
+  openRealisation: (slug: string) => void;
   openPalette: () => void;
   toast: (msg: string) => void;
   copyEmail: () => void;
@@ -21,15 +21,15 @@ export const useShell = () => {
 };
 
 const NAV = [
-  { href: "#projets", label: "Projets" },
+  { href: "#e5", label: "Épreuve E5" },
+  { href: "#perso", label: "Projets perso" },
   { href: "#veille", label: "Veille" },
-  { href: "#stack", label: "Stack" },
-  { href: "#parcours", label: "Parcours" },
+  { href: "#cv", label: "CV" },
   { href: "#contact", label: "Contact" },
 ];
 
-export default function Shell({ projects, children }: { projects: Project[]; children: React.ReactNode }) {
-  const [project, setProject] = useState<Project | null>(null);
+export default function Shell({ items, children }: { items: Realisation[]; children: React.ReactNode }) {
+  const [current, setCurrent] = useState<Realisation | null>(null);
   const [palette, setPalette] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [active, setActive] = useState<string>("");
@@ -50,12 +50,12 @@ export default function Shell({ projects, children }: { projects: Project[]; chi
 
   const ctx = useMemo<Ctx>(
     () => ({
-      openProject: (slug) => setProject(projects.find((p) => p.slug === slug) ?? null),
+      openRealisation: (slug) => setCurrent(items.find((p) => p.slug === slug) ?? null),
       openPalette: () => setPalette(true),
       toast,
       copyEmail,
     }),
-    [projects, toast, copyEmail]
+    [items, toast, copyEmail]
   );
 
   // Raccourci clavier global
@@ -132,8 +132,8 @@ export default function Shell({ projects, children }: { projects: Project[]; chi
 
       <main id="top">{children}</main>
 
-      <ProjectDrawer project={project} onClose={() => setProject(null)} />
-      <CommandPalette open={palette} onClose={() => setPalette(false)} projects={projects} />
+      <RealisationDrawer item={current} onClose={() => setCurrent(null)} />
+      <CommandPalette open={palette} onClose={() => setPalette(false)} realisations={items} />
 
       <div className={`toast${message ? " is-on" : ""}`} role="status" aria-live="polite">
         {message}

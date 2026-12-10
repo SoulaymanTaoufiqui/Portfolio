@@ -3,7 +3,7 @@ export const profile = {
   lastName: "Taoufiqui",
   role: "Technicien réseaux & systèmes",
   intro:
-    "En alternance chez Maxi Market et en BTS SIO option SISR. Je monte des infrastructures qui tiennent, je les sécurise et je les documente.",
+    "En alternance chez Maxi Market et en BTS SIO option SISR. Je monte des infrastructures qui tiennent, je les sécurise et je les documente. À côté, je construis mes propres produits.",
   location: "Les Lilas, 93",
   email: "soulaymantaoufiqui@gmail.com",
   linkedin: "https://www.linkedin.com/in/soulayman-taoufiqui-137799307",
@@ -11,7 +11,7 @@ export const profile = {
   status: "En alternance chez Maxi Market",
   about: [
     "Je suis venu à l'informatique par curiosité et j'y suis resté pour le concret : un réseau qui tient la charge, un poste qui démarre sans surprise, un service qui ne tombe pas un samedi de rush.",
-    "Chez Maxi Market, je gère le parc d'impression, la maintenance et la sécurité des postes, et j'ai participé à l'infrastructure du nouveau programme de fidélité. À côté, je lance mes propres projets, Ordya et LegalNova, je suis de près tout ce qui bouge en sécurité et en IA, et je passe pas mal de temps sur l'automobile, une autre façon de comprendre comment chaque pièce s'emboîte.",
+    "Chez Maxi Market, un réseau de supermarchés grossistes en Île-de-France, je m'occupe du parc, de la sécurité des postes et des audits réseau des magasins, et je développe des outils pour l'entreprise. En dehors, je lance Ordya et LegalNova, je suis de près la sécurité et l'IA, et je garde un œil sur la Formule 1 et le rallye.",
   ],
   languages: [
     { name: "Français", level: "natif" },
@@ -20,131 +20,229 @@ export const profile = {
   ],
 };
 
-export type Project = {
+/* ───────── Épreuve E5 ───────── */
+
+export const COMPETENCES = {
+  patrimoine: "Gérer le patrimoine informatique",
+  incidents: "Répondre aux incidents et aux demandes",
+  presence: "Développer la présence en ligne",
+  projet: "Travailler en mode projet",
+  service: "Mettre à disposition un service",
+  devpro: "Organiser son développement professionnel",
+} as const;
+export type Competence = keyof typeof COMPETENCES;
+
+export type Realisation = {
   slug: string;
-  kind: "e5" | "perso";
-  label: string;
+  n: number;
   title: string;
   summary: string;
-  year: string;
   context: string;
   missions: string[];
   stack: string[];
-  url?: string;
+  competences: Competence[];
+  where: "Maxi Market" | "Formation";
+  status: "disponible" | "en préparation" | "à réaliser";
   file?: string;
 };
 
-export const projects: Project[] = [
-  {
-    slug: "fidelite",
-    kind: "e5",
-    label: "Projet 3",
-    title: "Infrastructure de la carte de fidélité",
-    summary:
-      "Cartes de fidélité dans Google Wallet et Apple Wallet, synchronisées en temps réel avec le CRM et les caisses.",
-    year: "2026",
-    context:
-      "Le programme de fidélité de Maxi Market reposait sur des cartes plastiques : perdues, oubliées, sans solde consultable. Le passage aux cartes dématérialisées demandait de synchroniser en temps réel le CRM XL Centrale, les terminaux de caisse et les wallets des clients, sans compromis sur la sécurité ni sur le RGPD.",
-    missions: [
-      "Conception de l'architecture système et réseau du programme",
-      "Serveur applicatif Ubuntu Server 22.04 sur Google Cloud Platform, base MySQL 8.0 reliée au CRM",
-      "Segmentation en VLAN (admin, caisses, serveurs, invités) derrière un pare-feu pfSense",
-      "Chiffrement des échanges en TLS 1.3, VPN site-à-site, reverse proxy NGINX avec WAF",
-      "Authentification OAuth 2.0 / JWT, données chiffrées en AES-256",
-      "Conformité RGPD : consentement, droit à l'effacement, journalisation",
-      "Monitoring, haute disponibilité et procédures d'exploitation",
-    ],
-    stack: ["VLAN", "pfSense", "VPN", "Ubuntu Server", "GCP", "MySQL", "NGINX", "TLS 1.3", "OAuth 2.0 / JWT", "RGPD"],
-    file: "/cr/Projet3_Fidelite_CR.docx",
-  },
-  {
-    slug: "maintenance",
-    kind: "e5",
-    label: "Projet 2",
-    title: "Maintenance et sécurité des postes",
-    summary:
-      "Une vingtaine de postes Windows mis à jour, durcis et surveillés, des caisses jusqu'à la direction.",
-    year: "2026",
-    context:
-      "Un poste non patché suffit à ouvrir la porte à un ransomware. Le parc de Maxi Market mélange bureautique et encaissement : chaque panne a un impact direct sur l'activité. L'objectif était de passer d'une maintenance au cas par cas à un suivi régulier, outillé et documenté.",
-    missions: [
-      "Déploiement contrôlé des mises à jour Windows via WSUS",
-      "Mise à jour des logiciels tiers (navigateurs, lecteurs PDF, bureautique)",
-      "Audit des pare-feux Windows et uniformisation par GPO",
-      "Surveillance SMART des disques pour anticiper les pannes",
-      "Suivi de Windows Defender, complété par Malwarebytes",
-      "Support utilisateurs niveau 1 et 2, registre de maintenance",
-    ],
-    stack: ["WSUS", "Active Directory", "GPO", "PowerShell", "Windows Defender", "CrystalDiskInfo", "ANSSI"],
-    file: "/cr/Projet2_Maintenance_CR.docx",
-  },
+export const realisations: Realisation[] = [
   {
     slug: "imprimantes",
-    kind: "e5",
-    label: "Projet 1",
-    title: "Configuration et déploiement des imprimantes",
-    summary:
-      "Un parc d'impression laser, couleur et thermique remis à plat : IP fixes, pilotes par GPO, documentation.",
-    year: "2026",
+    n: 1,
+    title: "Configuration et déploiement du parc d'impression",
+    summary: "Laser, couleur et thermique : IP fixes, pilotes déployés par GPO, droits par service, documentation.",
     context:
       "Configurations différentes d'un poste à l'autre, adresses IP dynamiques qui coupaient les imprimantes, aucune documentation : à la caisse comme à la compta, une imprimante en panne bloque le travail. J'ai repris le parc de bout en bout.",
     missions: [
       "Inventaire complet du parc et état de chaque équipement",
       "Raccordement USB, RJ45 et Wi-Fi, adressage IP statique et réservations DHCP",
-      "Déploiement des pilotes et des imprimantes par GPO depuis le Print Server",
+      "Déploiement des pilotes et des imprimantes par GPO depuis le serveur d'impression",
       "Files d'attente et droits d'accès par service",
-      "Imprimantes thermiques de caisse Epson TM-T88 (ESC/POS, format ticket)",
+      "Imprimantes thermiques de caisse Epson TM-T88 (ESC/POS)",
       "Maintenance préventive, documentation et formation des utilisateurs",
     ],
     stack: ["Windows Server", "Active Directory", "GPO", "DHCP", "Print Server", "ESC/POS"],
+    competences: ["patrimoine", "incidents", "service"],
+    where: "Maxi Market",
+    status: "disponible",
     file: "/cr/Projet1_Imprimantes_CR.docx",
   },
   {
-    slug: "ordya",
-    kind: "perso",
-    label: "Projet perso",
-    title: "Ordya",
-    summary:
-      "Le planning des équipes de restauration : il se construit tout seul et trouve un remplaçant quand quelqu'un manque.",
-    year: "2026",
+    slug: "maintenance",
+    n: 2,
+    title: "Maintenance et sécurité des postes de travail",
+    summary: "Une vingtaine de postes Windows mis à jour, durcis et surveillés, des caisses jusqu'à la direction.",
     context:
-      "J'ai grandi dans ce milieu. Un seul absent de dernière minute peut faire tomber un service, et j'ai vu mon père remplacer lui-même un employé pour que ça tienne. Ordya est né de là : un outil pour les snacks, restaurants, boulangeries, boucheries et cafés qui veulent arrêter de refaire le planning à la main.",
+      "Le parc mélange bureautique et encaissement : chaque panne touche directement l'activité, et un poste non patché suffit à ouvrir la porte à un ransomware. L'objectif était de passer d'une maintenance au cas par cas à un suivi régulier et documenté.",
     missions: [
-      "Planning de la semaine construit selon les besoins, les repos et les coupures",
-      "Remplacement proposé en un clic quand un salarié est absent",
-      "Échanges de services entre collègues, vérifiés automatiquement",
-      "Suivi des heures supplémentaires avant qu'elles arrivent sur la paie",
-      "Site vitrine, application web et contenus vidéo pour les réseaux",
+      "Déploiement contrôlé des mises à jour Windows via WSUS",
+      "Audit des pare-feux Windows et uniformisation par GPO",
+      "Surveillance SMART des disques pour anticiper les pannes",
+      "Suivi de Windows Defender, complété par Malwarebytes",
+      "Support utilisateurs niveau 1 et 2, registre de maintenance",
     ],
-    stack: ["Application web", "Vercel", "Planning", "SaaS"],
-    url: "https://ordya.fr",
+    stack: ["WSUS", "Active Directory", "GPO", "PowerShell", "Windows Defender", "CrystalDiskInfo"],
+    competences: ["patrimoine", "incidents", "service"],
+    where: "Maxi Market",
+    status: "disponible",
+    file: "/cr/Projet2_Maintenance_CR.docx",
   },
   {
-    slug: "legalnova",
-    kind: "perso",
-    label: "Projet perso",
-    title: "LegalNova",
-    summary: "Créer son entreprise au Maroc à distance, 100 % en ligne, avec un accompagnement juridique et administratif.",
-    year: "2026",
+    slug: "maxi-family",
+    n: 3,
+    title: "La Maxi Family : programme de fidélité et cartes Wallet",
+    summary: "Application de fidélité développée de A à Z, avec des cartes Google Wallet et Apple Wallet reliées au CRM.",
     context:
-      "Monter une société au Maroc quand on vit en France, c'est souvent des allers-retours, des papiers et beaucoup d'attente. LegalNova accompagne les entrepreneurs dans toutes les démarches sans qu'ils aient à se déplacer.",
+      "Les cartes plastiques se perdaient et les clients ne voyaient pas leurs points. J'ai conçu et développé La Maxi Family, une plateforme de fidélité, et intégré des cartes dématérialisées dans les téléphones des clients, synchronisées avec le CRM de l'enseigne.",
     missions: [
-      "Plateforme de création d'entreprise entièrement en ligne",
-      "Parcours d'accompagnement pour les démarches juridiques et administratives",
-      "Identité visuelle noir, doré et blanc, et refonte de la page de présentation",
-      "Site déployé sur Vercel avec son nom de domaine",
+      "Conception et développement de l'application (Next.js, TypeScript)",
+      "Base de données PostgreSQL avec Prisma",
+      "Cartes Google Wallet et Apple Wallet via Google Cloud",
+      "Synchronisation des points avec le CRM XL Centrale",
+      "Mise en production et documentation",
     ],
-    stack: ["Site web", "Vercel", "Juridique", "Maroc"],
-    url: "https://www.legalnova.ma",
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Google Cloud", "Wallet API"],
+    competences: ["presence", "projet", "service"],
+    where: "Maxi Market",
+    status: "en préparation",
+  },
+  {
+    slug: "click-collect",
+    n: 4,
+    title: "Click & Collect des magasins d'Île-de-France",
+    summary: "Commande en ligne, paiement, alerte du magasin et SMS au client quand la commande est prête.",
+    context:
+      "Maxi Market voulait permettre à ses clients de commander en ligne et de retirer leurs courses dans l'un de ses magasins d'Île-de-France (Argenteuil, Bobigny, Orly, Herblay), sans attendre en caisse.",
+    missions: [
+      "Catalogue, comptes clients et tunnel de commande avec retrait au plus tôt 3 h après la commande",
+      "Paiement en ligne Stripe et facture",
+      "Envoi de chaque commande au magasin concerné par un bot Telegram",
+      "SMS au client quand la commande est prête (Twilio)",
+      "Interface de suivi des commandes pour les équipes",
+    ],
+    stack: ["Next.js", "Stripe", "Telegram Bot API", "Twilio", "PostgreSQL"],
+    competences: ["presence", "projet", "service"],
+    where: "Maxi Market",
+    status: "en préparation",
+  },
+  {
+    slug: "audit-site",
+    n: 5,
+    title: "Audit de sécurité du site web de l'enseigne",
+    summary: "Analyse des failles du site public et plan de correction.",
+    context: "Le site de Maxi Market est la vitrine de l'enseigne et une porte d'entrée possible pour une attaque. J'en ai audité la sécurité.",
+    missions: ["Analyse de la configuration et des en-têtes de sécurité", "Recherche de vulnérabilités connues", "Rapport et recommandations priorisées"],
+    stack: ["Audit web", "HTTPS / TLS", "OWASP"],
+    competences: ["presence", "incidents"],
+    where: "Maxi Market",
+    status: "en préparation",
+  },
+  {
+    slug: "audit-reseau",
+    n: 6,
+    title: "Audit des infrastructures réseau des magasins",
+    summary: "État des lieux du réseau de chaque magasin d'Île-de-France.",
+    context: "Chaque magasin avait son réseau, monté au fil du temps. J'ai fait le tour des sites pour en dresser l'état et repérer les risques.",
+    missions: ["Relevé des équipements et de la topologie de chaque site", "Repérage des points faibles", "Synthèse et préconisations"],
+    stack: ["Cartographie réseau", "Switchs", "Routeurs", "Wi-Fi"],
+    competences: ["patrimoine", "projet"],
+    where: "Maxi Market",
+    status: "en préparation",
+  },
+  {
+    slug: "mises-a-jour",
+    n: 7,
+    title: "Mise à jour des logiciels et des composants du parc",
+    summary: "Logiciels, pilotes et micrologiciels remis à jour sur l'ensemble du parc.",
+    context: "Des versions anciennes et différentes d'un poste à l'autre, sources de pannes et de failles.",
+    missions: ["Inventaire des versions installées", "Mise à jour des logiciels et des composants", "Suivi des interventions"],
+    stack: ["Windows", "Pilotes", "Micrologiciels"],
+    competences: ["patrimoine", "incidents"],
+    where: "Maxi Market",
+    status: "en préparation",
+  },
+  {
+    slug: "erp",
+    n: 8,
+    title: "Inventaire des postes reliés à l'ERP",
+    summary: "Vérification poste par poste des adresses IP et des informations de chaque machine ayant accès à l'ERP.",
+    context: "Savoir précisément quelles machines accèdent à l'ERP, et avec quelle configuration, est la base de toute sécurisation.",
+    missions: ["Passage sur chaque poste ayant accès à l'ERP", "Relevé et contrôle des adresses IP et des informations", "Mise à jour de l'inventaire"],
+    stack: ["ERP", "Adressage IP", "Inventaire"],
+    competences: ["patrimoine"],
+    where: "Maxi Market",
+    status: "en préparation",
+  },
+  {
+    slug: "infra-fidelite",
+    n: 9,
+    title: "Infrastructure réseau du programme de fidélité",
+    summary: "Réseau segmenté et sécurisé derrière la plateforme : VLAN, pare-feu, VPN.",
+    context: "Pour porter La Maxi Family en production, il faut un réseau cloisonné entre les caisses, les serveurs et les invités, et des échanges chiffrés entre les sites.",
+    missions: ["Segmentation en VLAN (admin, caisses, serveurs, invités)", "Pare-feu pfSense", "VPN site-à-site et chiffrement TLS"],
+    stack: ["VLAN", "pfSense", "VPN", "TLS"],
+    competences: ["projet", "service"],
+    where: "Maxi Market",
+    status: "à réaliser",
+  },
+  {
+    slug: "portfolio",
+    n: 10,
+    title: "Portfolio et veille technologique",
+    summary: "Ce site : conception, développement, mise en ligne et veille mise à jour chaque semaine.",
+    context: "Présenter mon parcours et mes réalisations, et suivre l'actualité de mon métier.",
+    missions: ["Développement en Next.js et TypeScript", "Déploiement continu sur Vercel depuis GitHub", "Veille automatique sur des sources officielles"],
+    stack: ["Next.js", "TypeScript", "Vercel", "GitHub", "RSS"],
+    competences: ["presence", "devpro"],
+    where: "Formation",
+    status: "en préparation",
   },
 ];
 
-export const stack: { domain: string; tools: string[] }[] = [
-  { domain: "Réseaux", tools: ["VLAN", "DHCP", "pfSense", "VPN", "Cisco Packet Tracer"] },
-  { domain: "Systèmes", tools: ["Windows Server", "Active Directory", "GPO", "WSUS", "Ubuntu Server", "PowerShell"] },
-  { domain: "Sécurité", tools: ["TLS 1.3", "OAuth 2.0 / JWT", "Windows Defender", "RGPD", "ANSSI"] },
-  { domain: "Cloud & dev", tools: ["GCP", "NGINX", "MySQL", "Python", "HTML / CSS"] },
+/* ───────── Projets perso ───────── */
+
+export type Perso = { slug: string; name: string; tagline: string; built: string[]; url: string; host: string };
+
+export const perso: Perso[] = [
+  {
+    slug: "ordya",
+    name: "Ordya",
+    tagline: "Le planning des équipes de restauration, qui trouve un remplaçant quand quelqu'un manque.",
+    built: [
+      "Application web de planning : semaines construites selon les besoins, les repos et les coupures",
+      "Remplacement en un clic et échanges de services entre collègues, vérifiés automatiquement",
+      "Suivi des heures supplémentaires avant la paie",
+      "Site vitrine par métier et contenus vidéo pour les réseaux",
+    ],
+    url: "https://ordya.fr",
+    host: "ordya.fr",
+  },
+  {
+    slug: "legalnova",
+    name: "LegalNova",
+    tagline: "Créer son entreprise au Maroc à distance, 100 % en ligne.",
+    built: [
+      "Plateforme d'accompagnement aux démarches juridiques et administratives",
+      "Parcours en ligne, de la demande jusqu'à la création de la société",
+      "Identité visuelle noir, doré et blanc, et refonte de la page de présentation",
+      "Mise en ligne sur Vercel avec son nom de domaine",
+    ],
+    url: "https://www.legalnova.ma",
+    host: "legalnova.ma",
+  },
 ];
+
+/* ───────── Stack ───────── */
+
+export const stack: { domain: string; tools: string[] }[] = [
+  { domain: "Réseaux", tools: ["VLAN", "DHCP", "pfSense", "VPN", "Cisco"] },
+  { domain: "Systèmes", tools: ["Windows Server", "Active Directory", "GPO", "WSUS", "PowerShell", "Linux"] },
+  { domain: "Sécurité", tools: ["Windows Defender", "TLS", "Audit web", "RGPD"] },
+  { domain: "Dev & cloud", tools: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Google Cloud", "Stripe"] },
+];
+
+/* ───────── Parcours ───────── */
 
 export type Step = { period: string; title: string; place: string; kind: "école" | "travail"; current?: boolean };
 
@@ -156,3 +254,15 @@ export const path: Step[] = [
   { period: "2023–2024", title: "Bac spécialités maths et physique-chimie", place: "Lycée", kind: "école" },
   { period: "Été 2022", title: "Cuisinier, caissier", place: "Le Buffalo", kind: "travail" },
 ];
+
+/* ───────── CV ───────── */
+
+export const cv = {
+  file: "/cv/CV_Soulayman_Taoufiqui.pdf",
+  pitch:
+    "Étudiant en BTS SIO option SISR en alternance, je me forme au quotidien comme technicien systèmes et réseaux chez Maxi Market : déploiement réseau, sécurisation des postes et maintenance du parc. Je vais au-delà de mes missions : j'ai conçu et développé La Maxi Family, une plateforme de fidélité, et intégré les cartes Google Wallet et Apple Wallet. Je souhaite poursuivre en alternance à l'ISCOD.",
+  certification: { name: "Cisco Networking Basics", by: "Cisco Networking Academy" },
+  skills: ["Windows Server, AD, GPO", "Cisco et réseaux", "Linux / Bash", "SQL, MySQL, PostgreSQL", "Next.js, TypeScript", "Google Cloud", "HTML, CSS, JS, PHP"],
+  qualities: ["Autonome", "Force de proposition", "Rigoureux", "Adaptable"],
+  interests: ["IA et LLM", "Formule 1 et rallye", "Musculation", "Randonnée"],
+};

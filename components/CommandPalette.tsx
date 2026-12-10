@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Project } from "@/lib/content";
-import { profile } from "@/lib/content";
+import type { Realisation } from "@/lib/content";
+import { profile, perso, cv } from "@/lib/content";
 import { useShell } from "./Shell";
 
 type Item = { id: string; group: string; label: string; hint?: string; run: () => void };
 
 const norm = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
-export default function CommandPalette({ open, onClose, projects }: { open: boolean; onClose: () => void; projects: Project[] }) {
-  const { openProject, copyEmail } = useShell();
+export default function CommandPalette({ open, onClose, realisations }: { open: boolean; onClose: () => void; realisations: Realisation[] }) {
+  const { openRealisation, copyEmail } = useShell();
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -20,32 +20,32 @@ export default function CommandPalette({ open, onClose, projects }: { open: bool
 
   const items = useMemo<Item[]>(
     () => [
-      { id: "s-projets", group: "Sections", label: "Projets", run: go("projets") },
+      { id: "s-e5", group: "Sections", label: "Épreuve E5", run: go("e5") },
+      { id: "s-perso", group: "Sections", label: "Projets perso", run: go("perso") },
       { id: "s-veille", group: "Sections", label: "Veille technologique", run: go("veille") },
-      { id: "s-stack", group: "Sections", label: "Stack", run: go("stack") },
+      { id: "s-cv", group: "Sections", label: "CV", run: go("cv") },
       { id: "s-parcours", group: "Sections", label: "Parcours", run: go("parcours") },
       { id: "s-contact", group: "Sections", label: "Contact", run: go("contact") },
-      ...projects.map((p) => ({ id: `p-${p.slug}`, group: "Projets", label: p.title, hint: p.label, run: () => openProject(p.slug) })),
-      ...projects
-        .filter((p) => p.file)
-        .map((p) => ({
-          id: `d-${p.slug}`,
-          group: "Comptes rendus",
-          label: `Télécharger : ${p.title}`,
-          hint: ".docx",
-          run: () => {
-            const a = document.createElement("a");
-            a.href = p.file!;
-            a.download = "";
-            a.click();
-          },
-        })),
+      ...realisations.map((p) => ({ id: `p-${p.slug}`, group: "Épreuve E5", label: p.title, hint: `n° ${p.n}`, run: () => openRealisation(p.slug) })),
+      ...perso.map((p) => ({ id: `w-${p.slug}`, group: "Projets perso", label: `Visiter ${p.name}`, hint: p.host, run: () => window.open(p.url, "_blank", "noopener") })),
+      {
+        id: "d-cv",
+        group: "Documents",
+        label: "Télécharger mon CV",
+        hint: "PDF",
+        run: () => {
+          const a = document.createElement("a");
+          a.href = cv.file;
+          a.download = "";
+          a.click();
+        },
+      },
       { id: "c-mail", group: "Contact", label: "Copier mon adresse email", hint: profile.email, run: copyEmail },
       { id: "c-in", group: "Contact", label: "Ouvrir LinkedIn", run: () => window.open(profile.linkedin, "_blank", "noopener") },
       { id: "c-gh", group: "Contact", label: "Ouvrir GitHub", run: () => window.open(profile.github, "_blank", "noopener") },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [projects]
+    [realisations]
   );
 
   const results = useMemo(() => {
