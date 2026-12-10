@@ -81,9 +81,11 @@ function clean(html: string, max = 180): string {
     .replace(/&#0?39;|&#x27;|&apos;/g, "'")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
+    .replace(/&[a-z]+;/gi, (m) => ({ "&rsquo;": "’", "&lsquo;": "‘", "&ldquo;": "“", "&rdquo;": "”", "&hellip;": "…", "&mdash;": "—", "&ndash;": "–" } as Record<string, string>)[m] ?? m)
     .replace(/&#8217;|&rsquo;/g, "’")
     .replace(/&#8220;|&#8221;|&quot;/g, '"')
-    .replace(/&#\d+;/g, "")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
     .replace(/\s+/g, " ")
     .trim();
   if (t.length <= max) return t;
