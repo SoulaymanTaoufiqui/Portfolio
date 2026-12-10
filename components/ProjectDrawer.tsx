@@ -39,7 +39,7 @@ export default function ProjectDrawer({ project, onClose }: { project: Project |
           <h2 id="drawer-t" className="drawer-title">{project.title}</h2>
           <p className="drawer-lead">{project.context}</p>
 
-          <h3 className="drawer-h">Ce que j&apos;ai fait</h3>
+          <h3 className="drawer-h">{project.kind === "perso" ? "Ce que fait le projet" : "Ce que j’ai fait"}</h3>
           <ol className="drawer-steps">
             {project.missions.map((m) => (
               <li key={m}>{m}</li>
@@ -53,6 +53,11 @@ export default function ProjectDrawer({ project, onClose }: { project: Project |
             ))}
           </ul>
 
+          {project.url && (
+            <a className="btn btn-lime drawer-dl" href={project.url} target="_blank" rel="noopener noreferrer">
+              Voir le site
+            </a>
+          )}
           {project.file && (
             <a className="btn btn-lime drawer-dl" href={project.file} download>
               Télécharger le compte rendu (.docx)

@@ -135,7 +135,7 @@ kbd {
   gap: 24px;
   height: 68px;
   padding-inline: var(--pad);
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);

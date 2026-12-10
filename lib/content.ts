@@ -11,7 +11,7 @@ export const profile = {
   status: "En alternance chez Maxi Market",
   about: [
     "Je suis venu à l'informatique par curiosité et j'y suis resté pour le concret : un réseau qui tient la charge, un poste qui démarre sans surprise, un service qui ne tombe pas un samedi de rush.",
-    "Chez Maxi Market, je gère le parc d'impression, la maintenance et la sécurité des postes, et j'ai participé à l'infrastructure du nouveau programme de fidélité. À côté, je suis de près tout ce qui bouge en sécurité et en IA, et je passe pas mal de temps sur l'automobile, une autre façon de comprendre comment chaque pièce s'emboîte.",
+    "Chez Maxi Market, je gère le parc d'impression, la maintenance et la sécurité des postes, et j'ai participé à l'infrastructure du nouveau programme de fidélité. À côté, je lance mes propres projets, Ordya et LegalNova, je suis de près tout ce qui bouge en sécurité et en IA, et je passe pas mal de temps sur l'automobile, une autre façon de comprendre comment chaque pièce s'emboîte.",
   ],
   languages: [
     { name: "Français", level: "natif" },
@@ -30,7 +30,7 @@ export type Project = {
   context: string;
   missions: string[];
   stack: string[];
-  outcome?: string;
+  url?: string;
   file?: string;
 };
 
@@ -98,6 +98,44 @@ export const projects: Project[] = [
     ],
     stack: ["Windows Server", "Active Directory", "GPO", "DHCP", "Print Server", "ESC/POS"],
     file: "/cr/Projet1_Imprimantes_CR.docx",
+  },
+  {
+    slug: "ordya",
+    kind: "perso",
+    label: "Projet perso",
+    title: "Ordya",
+    summary:
+      "Le planning des équipes de restauration : il se construit tout seul et trouve un remplaçant quand quelqu'un manque.",
+    year: "2026",
+    context:
+      "J'ai grandi dans ce milieu. Un seul absent de dernière minute peut faire tomber un service, et j'ai vu mon père remplacer lui-même un employé pour que ça tienne. Ordya est né de là : un outil pour les snacks, restaurants, boulangeries, boucheries et cafés qui veulent arrêter de refaire le planning à la main.",
+    missions: [
+      "Planning de la semaine construit selon les besoins, les repos et les coupures",
+      "Remplacement proposé en un clic quand un salarié est absent",
+      "Échanges de services entre collègues, vérifiés automatiquement",
+      "Suivi des heures supplémentaires avant qu'elles arrivent sur la paie",
+      "Site vitrine, application web et contenus vidéo pour les réseaux",
+    ],
+    stack: ["Application web", "Vercel", "Planning", "SaaS"],
+    url: "https://ordya.fr",
+  },
+  {
+    slug: "legalnova",
+    kind: "perso",
+    label: "Projet perso",
+    title: "LegalNova",
+    summary: "Créer son entreprise au Maroc à distance, 100 % en ligne, avec un accompagnement juridique et administratif.",
+    year: "2026",
+    context:
+      "Monter une société au Maroc quand on vit en France, c'est souvent des allers-retours, des papiers et beaucoup d'attente. LegalNova accompagne les entrepreneurs dans toutes les démarches sans qu'ils aient à se déplacer.",
+    missions: [
+      "Plateforme de création d'entreprise entièrement en ligne",
+      "Parcours d'accompagnement pour les démarches juridiques et administratives",
+      "Identité visuelle noir, doré et blanc, et refonte de la page de présentation",
+      "Site déployé sur Vercel avec son nom de domaine",
+    ],
+    stack: ["Site web", "Vercel", "Juridique", "Maroc"],
+    url: "https://www.legalnova.ma",
   },
 ];
 
